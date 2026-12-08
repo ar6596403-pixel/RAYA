@@ -1,0 +1,22 @@
+# Build outputs - ye files apne aap banti hain, upload nahi karni
+*.apk
+*.aab
+build/
+.gradle/
+app/build/
+
+# Local settings - ye aapke computer/phone ki settings hain
+local.properties
+
+# Signing key - ye secret hai
+*.jks
+*.keystore
+
+# Secrets - API keys yahan rakhenge, kabhi GitHub par nahi jayengi
+secrets.properties
+.env
+
+# IDE aur system files
+.idea/
+*.iml
+.DS_Store
