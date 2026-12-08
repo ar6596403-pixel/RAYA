@@ -1,0 +1,42 @@
+# Is file ka naam hai jo GitHub Actions ki list mein dikhega
+name: Build RAYA APK
+
+# Kab build chalega
+on:
+  push:            # Jab bhi code change karoge
+  workflow_dispatch:   # Ya manually button se
+
+# Jobs = kaam ki list
+jobs:
+  build:
+    # GitHub ka Ubuntu computer use karo (free hai)
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step A: Repo ka code GitHub ke computer par copy karo
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step B: Java 17 install karo (Android build ke liye zaroori)
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Step C: Gradle (Android build tool) install karo
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      # Step D: Debug APK banao
+      - name: Build debug APK
+        run: gradle assembleDebug
+
+      # Step E: APK ko download karne ke liye save karo
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RAYA-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
